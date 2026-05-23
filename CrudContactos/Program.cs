@@ -1,37 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
-
-class Contacto
-{
-    public int Id { get; set; }
-    public string Nombre { get; set; }
-    public string Telefono { get; set; }
-}
+using MySql.Data.MySqlClient;
 
 class Program
 {
-    static List<Contacto> contactos = new List<Contacto>();
-    static int contador = 1;
+    static string conexion = "server=localhost;user=root;password=x3dZwl5x!#A;database=crud_contactos;";
 
     static void Main()
     {
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("=== CRUD CONTACTOS ===");
+            Console.WriteLine("=== CRUD CONTACTOS MySQL ===");
             Console.WriteLine("1. Agregar contacto");
             Console.WriteLine("2. Ver contactos");
-            Console.WriteLine("4. Editar contacto");
-            Console.WriteLine("5. Eliminar contacto");
-            Console.WriteLine("3. Salir");
+            Console.WriteLine("3. Eliminar contacto");
+            Console.WriteLine("4. Salir");
             Console.Write("Opcion: ");
             string opcion = Console.ReadLine();
 
             if (opcion == "1") Agregar();
             else if (opcion == "2") Listar();
-            else if (opcion == "4") Editar();
-            else if (opcion == "5") Eliminar();
-            else if (opcion == "3") break;
+            else if (opcion == "3") Eliminar();
+            else if (opcion == "4") break;
         }
     }
 
@@ -42,59 +33,48 @@ class Program
         Console.Write("Telefono: ");
         string tel = Console.ReadLine();
 
-        contactos.Add(new Contacto
+        using (var con = new MySqlConnection(conexion))
         {
-            Id = contador++,
-            Nombre = nombre,
-            Telefono = tel
-        });
+            con.Open();
+            var cmd = new MySqlCommand(
+                "INSERT INTO contactos (nombre, telefono) VALUES (@n, @t)", con);
+            cmd.Parameters.AddWithValue("@n", nombre);
+            cmd.Parameters.AddWithValue("@t", tel);
+            cmd.ExecuteNonQuery();
+        }
         Console.WriteLine("Guardado. Presiona Enter...");
         Console.ReadLine();
     }
 
     static void Listar()
     {
-        if (contactos.Count == 0)
+        using (var con = new MySqlConnection(conexion))
         {
-            Console.WriteLine("No hay contactos.");
-        }
-        else
-        {
-            foreach (var c in contactos)
-                Console.WriteLine($"[{c.Id}] {c.Nombre} - {c.Telefono}");
+            con.Open();
+            var cmd = new MySqlCommand("SELECT * FROM contactos", con);
+            var reader = cmd.ExecuteReader();
+            while (reader.Read())
+                Console.WriteLine($"[{reader["id"]}] {reader["nombre"]} - {reader["telefono"]}");
         }
         Console.WriteLine("Presiona Enter...");
         Console.ReadLine();
     }
+
     static void Eliminar()
     {
         Listar();
         Console.Write("Id a eliminar: ");
         int id = int.Parse(Console.ReadLine());
-        contactos.RemoveAll(c => c.Id == id);
+
+        using (var con = new MySqlConnection(conexion))
+        {
+            con.Open();
+            var cmd = new MySqlCommand(
+                "DELETE FROM contactos WHERE id=@id", con);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+        }
         Console.WriteLine("Eliminado. Presiona Enter...");
         Console.ReadLine();
     }
-
-    static void Editar()
-    {
-        Listar();
-        Console.Write("Id a editar: ");
-        int id = int.Parse(Console.ReadLine());
-        var contacto = contactos.Find(c => c.Id == id);
-        if (contacto != null)
-        {
-            Console.Write("Nuevo nombre: ");
-            contacto.Nombre = Console.ReadLine();
-            Console.Write("Nuevo telefono: ");
-            contacto.Telefono = Console.ReadLine();
-            Console.WriteLine("Actualizado. Presiona Enter...");
-        }
-        else
-        {
-            Console.WriteLine("No encontrado. Presiona Enter...");
-        }
-        Console.ReadLine();
-    }
-
 }
