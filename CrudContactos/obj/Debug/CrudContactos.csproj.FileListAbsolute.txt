@@ -1,0 +1,6 @@
+c:\users\iapixeleada\documents\visual studio 2015\Projects\CrudContactos\CrudContactos\bin\Debug\CrudContactos.exe.config
+c:\users\iapixeleada\documents\visual studio 2015\Projects\CrudContactos\CrudContactos\bin\Debug\CrudContactos.exe
+c:\users\iapixeleada\documents\visual studio 2015\Projects\CrudContactos\CrudContactos\bin\Debug\CrudContactos.pdb
+c:\users\iapixeleada\documents\visual studio 2015\Projects\CrudContactos\CrudContactos\obj\Debug\CrudContactos.csprojResolveAssemblyReference.cache
+c:\users\iapixeleada\documents\visual studio 2015\Projects\CrudContactos\CrudContactos\obj\Debug\CrudContactos.exe
+c:\users\iapixeleada\documents\visual studio 2015\Projects\CrudContactos\CrudContactos\obj\Debug\CrudContactos.pdb
